@@ -1,0 +1,3 @@
+# Raw data stays out of the repository (accessed through DataCamp)
+*.csv
+__pycache__/
