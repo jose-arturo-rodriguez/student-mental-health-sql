@@ -35,6 +35,7 @@ The dataset is not included in this repository. It was accessed through DataCamp
 
 * PostgreSQL
 * DataCamp workspace
+* Python with matplotlib (charts)
 
 ## Key findings
 
@@ -42,8 +43,19 @@ The dataset is not included in this repository. It was accessed through DataCamp
 * **Depression is not higher among international students** in this sample: 8.04 vs. 8.61 points (PHQ-9 test, scale 0-27). **Social connectedness is almost the same in both groups:** 37.42 vs. 37.64 points (SCS test, scale 8-48).
 * **Length of stay shows no clear pattern with depression** (PHQ-9: 7.48 → 8.72 → 7.86 points for 1 year, 2-3 years and 4+ years). Over the same groups, acculturative stress rises slightly (ASISS: 72.80 → 78.81 points) and social connectedness falls slightly (SCS: 38.11 → 35.57 points).
 * **Within international students, depression is associated with low social connectedness** (PHQ-9 vs. SCS, r = -0.54) **and high acculturative stress** (PHQ-9 vs. ASISS, r = 0.41), consistent with the original study.
+* **The data needed no further cleaning** beyond removing the 18 blank records. No score is outside its valid range, and the 8 students with extreme scores are real answers. Removing them would not change any conclusion, so they were kept.
 
-See [`findings.md`](findings.md) for full tables, interpretation and limitations.
+![International vs. domestic students](charts/1_international_vs_domestic.png)
+
+See [`findings.md`](findings.md) for full tables, charts, preprocessing notes, interpretation and limitations.
+
+## Reproducing the charts
+
+```bash
+pip install matplotlib pandas
+python charts.py                     # charts from the SQL results
+python charts.py --csv students.csv  # optional: adds data checks and distribution charts
+```
 
 ## Repository structure
 
@@ -51,7 +63,9 @@ See [`findings.md`](findings.md) for full tables, interpretation and limitations
 |-|-|
 |[`README.md`](README.md)|Project overview and key findings|
 |[`analysis.sql`](analysis.sql)|The five SQL queries used, each with the question it answers|
-|[`findings.md`](findings.md)|Results tables, interpretation and limitations|
+|[`findings.md`](findings.md)|Results tables, charts, preprocessing notes, interpretation and limitations|
+|[`charts.py`](charts.py)|Python script that generates the charts with matplotlib|
+|[`charts/`](charts/)|The generated charts (PNG)|
 
 ## Skills demonstrated
 
@@ -59,6 +73,9 @@ See [`findings.md`](findings.md) for full tables, interpretation and limitations
 * Aggregation with `GROUP BY`, `COUNT`, `AVG`, `ROUND`
 * Conditional logic with `CASE WHEN`
 * Correlation analysis with `CORR`
+* Data-quality checks in Python: valid ranges, IQR outlier flags, Pearson vs. Spearman robustness
+* Deciding whether preprocessing (outlier removal, normalization) is appropriate
+* Data visualization with matplotlib
 * Interpreting results and stating limitations
 
 ## Limitations
